@@ -1,0 +1,100 @@
+POST http://localhost:8080/api/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "tanu",
+     "email":"khedekartanmay6@gmail.com",
+     "password":"12345678",
+     "role":"admin"
+}
+
+###
+GET http://localhost:8080/api/ HTTP/1.1
+content-type: application/json
+
+###
+GET http://localhost:8080/api/post HTTP/1.1
+content-type: application/json
+###
+
+POST http://localhost:8080/api/login HTTP/1.1
+content-type: application/json
+
+{
+      "email":"fake@gmail.com",
+     "password":"12345678"
+}
+###
+
+GET http://localhost:8080/api/validate_token HTTP/1.1
+content-type: application/json
+
+###
+POST http://localhost:8080/api/logout HTTP/1.1
+content-type: application/json
+
+
+###
+
+POST http://localhost:8080/api/post/createPost HTTP/1.1
+content-type: application/json
+
+{
+     "title":"new Age lagacy",
+     "content":"xjrecnriercr4vtevoctjeltecrtgerpctjoermtpecjot;erptcejteopec",
+     "imageURL":"http:locakxr:8080"  
+}
+
+###
+GET http://localhost:8080/api/post/68f20256398c752c8f4ba1b4 HTTP/1.1
+content-type: application/json
+
+###
+
+PUT http://localhost:8080/api/post/68f0f4fee760af2bf88345ab HTTP/1.1
+content-type: application/json
+
+{
+     "imageURL":"https://tse1.mm.bing.net/th/id/OIP.iDmTw4UN_wpJtNb7PIfZMwHaE8?pid=Api&P=0&h=220"
+}
+
+###
+DELETE http://localhost:8080/api/post/68f0f500e760af2bf88345ae HTTP/1.1
+content-type: application/json
+
+###
+
+POST http://localhost:8080/api/rating/68f20256398c752c8f4ba1b4 HTTP/1.1
+content-type: application/json
+
+{
+       "comment":"nice blog  mind blowing",
+        "rating":"4"
+}
+
+###
+GET http://localhost:8080/api/rating/68f20256398c752c8f4ba1b4 HTTP/1.1
+content-type: application/json
+
+###
+
+POST http://localhost:8080/api/forgot-password HTTP/1.1
+content-type: application/json
+
+{
+     
+      "email":"khedekartanmay6@gmail.com"
+}
+
+###
+POST http://localhost:8080/api/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZmM4YWY4MmIzNGZhMzc4Nzg0YjdmOCIsImlhdCI6MTc2MTM4NjIyOCwiZXhwIjoxNzYxMzg3MTI4fQ.HV9WParkFUfBypLcp6ycu-FNU-e9BoiL0CQWaVAuY0Q HTTP/1.1
+content-type: application/json
+
+{
+      "password":"Tanmay@7575"
+}
+
+### Like or Unlike a Blog
+PUT http://localhost:8080/api/post/68f20256398c752c8f4ba1b4/like
+Content-Type: application/json
+Authorization: Bearer <eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGYxZTlhZTdlMzY1MDljMDU3MmRkYTciLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MTQ2NDAzNywiZXhwIjoxNzYxNTUwNDM3fQ.ih7SMH7BoiyZM-t1XkDTqJJE5KcFg5Gc0WvF3mFMMMY>
