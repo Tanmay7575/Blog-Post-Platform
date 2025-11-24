@@ -1,21 +1,22 @@
-import CreatePost from "./components/CreatePost";
+import { lazy,Suspense } from "react";
 import Footer from "./components/Footer";
-import ForgotPassword from "./components/ForgotPassword";
 import Navbar from "./components/Navbar";
-import NotFound from "./components/NotFound";
-import Post from "./components/Post";
-import ResetPassword from "./components/ResetPassword";
-import { useAppContext } from "./context/AuthContext";
-import Home from "./Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
 import { Routes, Route } from "react-router-dom";
+const CreatePost=lazy(()=>import("./components/CreatePost"));
+const ForgotPassword =lazy(()=>import("./components/ForgotPassword"));
+const NotFound =lazy(()=>import("./components/NotFound"));
+const Post = lazy(()=> import("./components/Post"));
+const ResetPassword = lazy(()=>import("./components/ResetPassword"));
+const Home =lazy(()=>import("./Home"));
+const Login =lazy(()=>import("./pages/Login"));
+const Register= lazy(()=>import("./pages/Register"));
 
 const App = () => {
   
   return (
-    <div>
+    <div className="">
         <Navbar />
+        <Suspense fallback={<div className="loader"></div>}>
      <Routes >
         <Route path="/" element={<Home />} />
         <Route path="/Login" element={<Login />} />
@@ -26,6 +27,7 @@ const App = () => {
         <Route path="/reset-password/:token" element={<ResetPassword/>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>
+      </Suspense>
       <Footer/>
     </div>
   );

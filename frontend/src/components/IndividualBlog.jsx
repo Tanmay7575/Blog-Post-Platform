@@ -17,6 +17,7 @@ const IndividualBlog = ({blog,index}) => {
             <img
               src={blog.imageURL}
               alt="Blog"
+              loading="lazy"
               className="w-full h-48 object-cover rounded-md mb-4"
             />
 

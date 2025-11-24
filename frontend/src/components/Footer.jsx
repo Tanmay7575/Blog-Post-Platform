@@ -2,7 +2,7 @@
 
 const Footer = () => {
   return (
-       <footer className="bg-yellow-700 text-white text-center p-4">
+       <footer className="bg-yellow-700 text-white text-center p-4 ">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between">
         
         {/* Left: Blog Name */}

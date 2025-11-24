@@ -10,11 +10,15 @@ import cookieParser from 'cookie-parser';
 dotenv.config();
 const port=8080;
 const app=express();
+
+const allowedOrigins = [
+  "https://blog-post-platform-mu.vercel.app",
+  "http://localhost:5173" 
+];
 app.use(cors({
-  origin:process.env.FRONTEND_URL,
+  origin: allowedOrigins,
   credentials:true,
 }));
-
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());

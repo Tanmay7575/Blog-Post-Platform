@@ -57,7 +57,7 @@ const Post = () => {
       setBlog(updated);
       setIsEditing(false);
       refetchToken();
-      fetchBlog();
+      
       alert("Post updated successfully!");
     } catch (err) {
       console.error(err);
@@ -95,6 +95,7 @@ const Post = () => {
           src={Blog.imageURL}
           alt="Blog"
           className="w-full h-72 object-cover rounded-lg mb-6 border"
+          loading="lazy"
         />
 
         <LikeButton blogId={Blog._id} initialLikes={Blog.likes} />
